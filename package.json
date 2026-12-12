@@ -3,6 +3,24 @@
   "version": "1.0.0",
   "private": true,
   "description": "Self-owned starter template uniting a declarative multi-stage Blueprint, a SQLite/in-memory Coordination Board with Web UI, and a behavioral Law + AST Mutation Proof Engine.",
+  "homepage": "https://github.com/smithdak/workbench#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smithdak/workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/smithdak/workbench/issues"
+  },
+  "keywords": [
+    "workbench",
+    "typescript",
+    "state-machine",
+    "workflow-engine",
+    "mutation-testing",
+    "sqlite",
+    "zero-dependencies",
+    "verification"
+  ],
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -23,6 +41,7 @@
     "verify:gaps": "node --env-file-if-exists=.env scripts/check-gaps.mjs",
     "workflow:demo": "node --env-file-if-exists=.env scripts/demo-workflow.mjs",
     "board:serve": "node --env-file-if-exists=.env dist/board/server.js",
+    "board:start": "npm run build && npm run board:serve",
     "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run blueprint:validate && npm run verify:gaps && npm run workflow:demo"
   },
   "devDependencies": {

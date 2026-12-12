@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="wb-proof-title-dark wb-proof-desc-dark">
+  <title id="wb-proof-title-dark">Workbench LawSuite and AST Mutation Proof Loop</title>
+  <desc id="wb-proof-desc-dark">Five-stage verification pipeline: Fixed Edge Cases, Constructed Paths, Seeded Mulberry32 Fuzzing vs Independent Model, Negative Calibrations, and TypeScript AST Mutator killing 92 of 92 mutants with 0 surviving.</desc>
+  <defs>
+    <clipPath id="proof-clip-dark">
+      <rect x="1" y="1" width="1198" height="318" rx="16"/>
+    </clipPath>
+    <pattern id="proof-dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#30363d" fill-opacity="0.48"/>
+    </pattern>
+    <marker id="arrow-cobalt-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrow-emerald-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6ee7b7"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="318" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <g clip-path="url(#proof-clip-dark)">
+    <rect x="1" y="1" width="1198" height="318" fill="url(#proof-dots-dark)"/>
+  </g>
+
+  <text x="32" y="40" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#f3f4f6">LawSuite + AST Mutation Proof Engine</text>
+  <text x="32" y="61" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9ca3af">Four-layer behavioral verification combined with TypeScript Compiler AST mutation gap detection</text>
+
+  <rect x="854" y="24" width="314" height="28" rx="7" fill="#062e22" stroke="#059669" stroke-width="1.25"/>
+  <text x="1011" y="42" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#6ee7b7">verify:gaps | 92/92 Killed | 0 Surviving</text>
+
+  <rect x="32" y="86" width="204" height="158" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="32" y="86" width="204" height="4" rx="2" fill="#60a5fa"/>
+  <rect x="48" y="102" width="40" height="22" rx="6" fill="#172554" stroke="#2563eb" stroke-width="1"/>
+  <text x="68" y="117" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#60a5fa">01</text>
+  <text x="98" y="117" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#f3f4f6">Fixed Edge Cases</text>
+  <text x="48" y="142" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#60a5fa">Boundary inputs</text>
+  <line x1="48" y1="154" x2="220" y2="154" stroke="#30363d" stroke-width="1"/>
+  <text x="48" y="174" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">question + PR -&gt; work</text>
+  <text x="48" y="195" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">review w/o PR -&gt; triage</text>
+  <text x="48" y="216" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">bug + needsSpec -&gt; triage</text>
+  <line x1="239" y1="165.0" x2="260" y2="165.0" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arrow-cobalt-dark)"/>
+  <rect x="265" y="86" width="204" height="158" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="265" y="86" width="204" height="4" rx="2" fill="#60a5fa"/>
+  <rect x="281" y="102" width="40" height="22" rx="6" fill="#172554" stroke="#2563eb" stroke-width="1"/>
+  <text x="301" y="117" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#60a5fa">02</text>
+  <text x="331" y="117" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#f3f4f6">Constructed Paths</text>
+  <text x="281" y="142" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#60a5fa">Targeted reachability</text>
+  <line x1="281" y1="154" x2="453" y2="154" stroke="#30363d" stroke-width="1"/>
+  <text x="281" y="174" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">Scoping &amp; spec gates</text>
+  <text x="281" y="195" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">Proof gate rejections</text>
+  <text x="281" y="216" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">Revision reset &amp; merge</text>
+  <line x1="472" y1="165.0" x2="493" y2="165.0" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arrow-cobalt-dark)"/>
+  <rect x="498" y="86" width="204" height="158" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="498" y="86" width="204" height="4" rx="2" fill="#a5b4fc"/>
+  <rect x="514" y="102" width="40" height="22" rx="6" fill="#1e1b4b" stroke="#4f46e5" stroke-width="1"/>
+  <text x="534" y="117" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#a5b4fc">03</text>
+  <text x="564" y="117" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#f3f4f6">Seeded Fuzzing</text>
+  <text x="514" y="142" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#a5b4fc">Mulberry32 vs Model</text>
+  <line x1="514" y1="154" x2="686" y2="154" stroke="#30363d" stroke-width="1"/>
+  <text x="514" y="174" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">120-200 random histories</text>
+  <text x="514" y="195" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">9 behavioral laws checked</text>
+  <text x="514" y="216" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">Independent state model</text>
+  <line x1="705" y1="165.0" x2="726" y2="165.0" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arrow-cobalt-dark)"/>
+  <rect x="731" y="86" width="204" height="158" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="731" y="86" width="204" height="4" rx="2" fill="#fcd34d"/>
+  <rect x="747" y="102" width="40" height="22" rx="6" fill="#332305" stroke="#b45309" stroke-width="1"/>
+  <text x="767" y="117" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#fcd34d">04</text>
+  <text x="795" y="117" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#f3f4f6">Negative Calibrations</text>
+  <text x="747" y="142" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#fcd34d">Self-test the suite</text>
+  <line x1="747" y1="154" x2="919" y2="154" stroke="#30363d" stroke-width="1"/>
+  <text x="747" y="174" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">5 injected corruptions</text>
+  <text x="747" y="195" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">Must fail matching law</text>
+  <text x="747" y="216" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">Proves suite sensitivity</text>
+  <line x1="938" y1="165.0" x2="959" y2="165.0" stroke="#6ee7b7" stroke-width="1.8" marker-end="url(#arrow-emerald-dark)"/>
+  <rect x="964" y="86" width="204" height="158" rx="12" fill="#161b22" stroke="#059669" stroke-width="1.75"/>
+  <rect x="964" y="86" width="204" height="4" rx="2" fill="#6ee7b7"/>
+  <rect x="980" y="102" width="40" height="22" rx="6" fill="#062e22" stroke="#059669" stroke-width="1"/>
+  <text x="1000" y="117" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6ee7b7">05</text>
+  <text x="1030" y="117" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#f3f4f6">TS AST Mutator</text>
+  <text x="980" y="142" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#6ee7b7">verify:gaps compiler pass</text>
+  <line x1="980" y1="154" x2="1152" y2="154" stroke="#30363d" stroke-width="1"/>
+  <text x="980" y="174" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">=== / !==, &lt; / &lt;=, &amp;&amp; / ||</text>
+  <text x="980" y="195" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#9ca3af">! drop-not, 0 / 1, if</text>
+  <rect x="980" y="202" width="172" height="24" rx="6" fill="#062e22" stroke="#059669" stroke-width="1"/>
+  <text x="1066.0" y="218" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6ee7b7">0 Surviving Mutants</text>
+
+  <rect x="32" y="262" width="1136" height="40" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.25"/>
+  <text x="50" y="286.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#f3f4f6">Proof Gate Rule:</text>
+  <text x="156" y="286.5" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#9ca3af">finish_implement requires proofStatus === &apos;passed&apos; &amp;&amp; survivingMutants === 0</text>
+
+  <rect x="910" y="269" width="242" height="26" rx="6" fill="#062e22" stroke="#059669" stroke-width="1"/>
+  <text x="1031" y="286" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6ee7b7">136 proof checks passed</text>
+</svg>

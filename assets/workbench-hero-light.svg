@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="wb-hero-title-light wb-hero-desc-light">
+  <title id="wb-hero-title-light">Workbench Hero Banner</title>
+  <desc id="wb-hero-desc-light">Workbench hero banner showcasing the Blueprint, Coordination Board, and Proof Engine pillars with zero runtime dependencies and zero surviving AST mutants.</desc>
+  <defs>
+    <clipPath id="hero-clip-light">
+      <rect x="1" y="1" width="1198" height="338" rx="16"/>
+    </clipPath>
+    <pattern id="hero-dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#cbd5e1" fill-opacity="0.55"/>
+    </pattern>
+    <linearGradient id="emblem-bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <radialGradient id="hero-glow-a-light" cx="82%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-glow-b-light" cx="24%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="338" rx="16" fill="#f6f7f9" stroke="#d1d5db" stroke-width="1.5"/>
+  <g clip-path="url(#hero-clip-light)">
+    <rect x="1" y="1" width="1198" height="338" fill="url(#hero-dots-light)"/>
+    <rect x="1" y="1" width="1198" height="338" fill="url(#hero-glow-a-light)"/>
+    <rect x="1" y="1" width="1198" height="338" fill="url(#hero-glow-b-light)"/>
+    <rect x="1" y="1" width="1198" height="4" fill="#1d4ed8"/>
+  </g>
+
+  <g transform="translate(44, 42)">
+    <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#emblem-bg-light)" stroke="#93c5fd" stroke-width="1.5"/>
+    <path d="M 22 14 L 14 14 L 14 50 L 22 50" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="22" cy="14" r="2.2" fill="#1d4ed8"/>
+    <circle cx="22" cy="50" r="2.2" fill="#1d4ed8"/>
+    <rect x="24" y="21" width="22" height="5" rx="2.5" fill="#1d4ed8" fill-opacity="0.88"/>
+    <rect x="24" y="30" width="16" height="5" rx="2.5" fill="#4338ca" fill-opacity="0.88"/>
+    <rect x="24" y="39" width="11" height="5" rx="2.5" fill="#047857" fill-opacity="0.88"/>
+    <path d="M 47 33 L 57 36.5 L 57 44.5 C 57 51.5 52.5 56 47 58 C 41.5 56 37 51.5 37 44.5 L 37 36.5 Z" fill="#047857" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 42.8 45.2 L 45.8 48.2 L 51.6 42.0" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <rect x="128" y="42" width="240" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="248" y="58" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="0.6" fill="#1d4ed8">SELF-OWNED TYPESCRIPT STARTER</text>
+
+  <text x="128" y="108" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.1" fill="#111827">workbench</text>
+
+  <text x="44" y="158" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#111827">Blueprint + Coordination Board + Behavioral Law &amp; AST Mutation Proof Engine</text>
+  <text x="44" y="186" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4b5563">Deterministic state machines, SQLite/memory task leases over live SSE, and zero-gap verification.</text>
+
+  <g>
+    <rect x="44" y="242" width="176" height="40" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.25"/>
+    <circle cx="64" cy="262" r="4.5" fill="#065f46"/>
+    <text x="77" y="266.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">0 Runtime Deps</text>
+
+    <rect x="234" y="242" width="206" height="40" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.25"/>
+    <circle cx="254" cy="262" r="4.5" fill="#065f46"/>
+    <text x="267" y="266.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">0 Surviving Mutants</text>
+
+    <rect x="454" y="242" width="166" height="40" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.25"/>
+    <circle cx="474" cy="262" r="4.5" fill="#1d4ed8"/>
+    <text x="487" y="266.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Node &gt;=22.18</text>
+  </g>
+
+  <line x1="745" y1="114" x2="745" y2="132" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="745" y1="208" x2="745" y2="226" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <g>
+    <rect x="708" y="38" width="448" height="76" rx="12" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+    <rect x="708" y="50" width="4" height="52" rx="2" fill="#1d4ed8"/>
+    <rect x="726" y="53" width="38" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="745" y="69" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">01</text>
+    <text x="778" y="69" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#111827">Blueprint</text>
+    <text x="778" y="92" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#4b5563">Declarative Tracks &amp; Gates</text>
+    <rect x="1048" y="56" width="90" height="24" rx="6" fill="#eef1f5" stroke="#d1d5db" stroke-width="1"/>
+    <text x="1093" y="72" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#4b5563">router.ts</text>
+  </g>
+
+  <g>
+    <rect x="708" y="132" width="448" height="76" rx="12" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+    <rect x="708" y="144" width="4" height="52" rx="2" fill="#4338ca"/>
+    <rect x="726" y="147" width="38" height="24" rx="6" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1"/>
+    <text x="745" y="163" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#4338ca">02</text>
+    <text x="778" y="163" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#111827">Coordination Board</text>
+    <text x="778" y="186" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#4b5563">SQLite / Memory + Leases + SSE</text>
+    <rect x="1058" y="150" width="80" height="24" rx="6" fill="#eef1f5" stroke="#d1d5db" stroke-width="1"/>
+    <text x="1098" y="166" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#4b5563">:4100</text>
+  </g>
+
+  <g>
+    <rect x="708" y="226" width="448" height="76" rx="12" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+    <rect x="708" y="238" width="4" height="52" rx="2" fill="#065f46"/>
+    <rect x="726" y="241" width="38" height="24" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="745" y="257" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#065f46">03</text>
+    <text x="778" y="257" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#111827">Proof Engine</text>
+    <text x="778" y="280" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#4b5563">Independent Laws + AST Mutator</text>
+    <rect x="1048" y="244" width="90" height="24" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="1093" y="260" text-anchor="middle" font-family="Consolas, Menlo, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#065f46">92/92</text>
+  </g>
+</svg>

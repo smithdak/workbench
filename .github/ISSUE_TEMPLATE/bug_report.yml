@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a defect in the Blueprint router, Coordination Board, Proof Engine, or documentation.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please include exact reproduction steps and the output of `npm run verify`.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear, concise description of what went wrong.
+      placeholder: Describe the unexpected behavior...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: Commands, HTTP requests, or state transitions needed to reproduce the issue.
+      placeholder: |
+        1. Run `...`
+        2. Send POST `/api/...`
+        3. Observe error...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What you expected to happen and what actually happened.
+    validations:
+      required: true
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js Version
+      description: Output of `node -v` (`workbench` requires `>=22.18.0`).
+      placeholder: v22.18.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      placeholder: Ubuntu 24.04 / macOS 15 / Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: verify_output
+    attributes:
+      label: "`npm run verify` Output"
+      description: Paste relevant logs from `npm run verify` or the failing script.
+      render: shell
+    validations:
+      required: false

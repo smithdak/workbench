@@ -1,0 +1,31 @@
+name: Question
+description: Ask a question about using, customizing, or verifying workbench.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Blueprint & State Machine
+        - Coordination Board & SQLite / SSE
+        - Proof Engine & AST Mutation
+        - Setup & Environment
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Question & Context
+      description: What are you trying to build or understand?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What You Have Tried
+      description: Mention any docs, scripts, or configuration you already checked.
+    validations:
+      required: false

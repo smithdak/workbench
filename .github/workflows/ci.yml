@@ -1,0 +1,153 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, Lint, Test & Proof Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dev dependencies
+        run: npm ci
+
+      - name: Run full verification suite
+        run: npm run verify
+
+  hygiene:
+    name: Self-Owned, Zero-Deps & SVG Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check zero vendor tokens, zero runtime deps, and SVG/README hygiene
+        run: |
+          node --input-type=module << 'EOF'
+          import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+          import { join, relative, resolve } from 'node:path'
+
+          const root = process.cwd()
+          const forbidden = ['wa' + 'rp', 'ver' + 'cel', 'tan' + 'stack']
+          const skippedDirs = new Set(['node_modules', 'dist', '.git', '.workbench'])
+
+          function walk(dir) {
+            const out = []
+            for (const entry of readdirSync(dir)) {
+              if (skippedDirs.has(entry) || entry === 'package-lock.json') continue
+              const full = join(dir, entry)
+              const st = statSync(full)
+              if (st.isDirectory()) {
+                out.push(...walk(full))
+              } else if (st.isFile()) {
+                out.push(full)
+              }
+            }
+            return out
+          }
+
+          const errors = []
+
+          // 1. Zero forbidden vendor tokens across all tracked/non-ignored files
+          for (const file of walk(root)) {
+            const text = readFileSync(file, 'utf8').toLowerCase()
+            for (const token of forbidden) {
+              if (text.includes(token)) {
+                errors.push(`Forbidden token "${token}" found in ${relative(root, file)}`)
+              }
+            }
+          }
+
+          // 2. Zero runtime dependencies in package.json
+          const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+          if (pkg.dependencies && Object.keys(pkg.dependencies).length > 0) {
+            errors.push(`package.json must have 0 runtime dependencies, found: ${Object.keys(pkg.dependencies).join(', ')}`)
+          }
+
+          // 3. Validate SVG assets under assets/
+          const expectedSvgs = [
+            'assets/workbench-hero-light.svg',
+            'assets/workbench-hero-dark.svg',
+            'assets/architecture-flow-light.svg',
+            'assets/architecture-flow-dark.svg',
+            'assets/proof-loop-light.svg',
+            'assets/proof-loop-dark.svg',
+            'assets/badges/node-22.svg',
+            'assets/badges/zero-deps.svg',
+            'assets/badges/zero-mutants.svg',
+            'assets/badges/self-owned.svg',
+            'assets/badges/license-mit.svg',
+          ]
+          for (const rel of expectedSvgs) {
+            if (!existsSync(resolve(root, rel))) {
+              errors.push(`Missing expected SVG asset: ${rel}`)
+            }
+          }
+
+          const assetsDir = join(root, 'assets')
+          if (existsSync(assetsDir)) {
+            const svgFiles = walk(assetsDir).filter((f) => f.endsWith('.svg'))
+            for (const file of svgFiles) {
+              const rel = relative(root, file)
+              const svg = readFileSync(file, 'utf8')
+              if (!/<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(svg) || !svg.includes('</svg>')) {
+                errors.push(`Malformed <svg> root or closing tag in ${rel}`)
+              }
+              if (!/viewBox="[^"]+"/.test(svg) || !/<title\b/.test(svg) || !/<desc\b/.test(svg)) {
+                errors.push(`SVG missing viewBox, <title>, or <desc> in ${rel}`)
+              }
+              if (/<style\b|<script\b|<foreignObject\b|@import|\bon[a-z]+\s*=/i.test(svg)) {
+                errors.push(`Disallowed SVG element/attribute (<style>/<script>/<foreignObject>/on*) in ${rel}`)
+              }
+              const strippedXmlns = svg.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '')
+              if (/https?:\/\//i.test(strippedXmlns)) {
+                errors.push(`External URL reference found inside SVG ${rel}`)
+              }
+            }
+          }
+
+          // 4. Validate README.md uses zero external image/badge hosts and existing local asset paths
+          const readme = readFileSync(join(root, 'README.md'), 'utf8')
+          const imgRefs = [
+            ...Array.from(readme.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)).map((m) => m[1]),
+            ...Array.from(readme.matchAll(/<source\b[^>]*\bsrcset=["']([^"']+)["']/gi)).map((m) => m[1]),
+            ...Array.from(readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)).map((m) => m[1]),
+          ]
+          for (const ref of imgRefs) {
+            if (/^https?:\/\//i.test(ref)) {
+              errors.push(`External image/badge URL forbidden in README.md: ${ref}`)
+            } else if (!existsSync(resolve(root, ref))) {
+              errors.push(`Broken image/badge path in README.md: ${ref}`)
+            }
+          }
+
+          if (errors.length > 0) {
+            for (const err of errors) console.error('HYGIENE ERROR:', err)
+            process.exit(1)
+          }
+          console.log('Hygiene checks passed: 0 vendor tokens, 0 runtime deps, valid SVGs and README assets.')
+          EOF

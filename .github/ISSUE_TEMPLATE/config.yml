@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support & Troubleshooting
+    url: https://github.com/smithdak/workbench/blob/main/SUPPORT.md
+    about: Check Node.js requirements, port overrides, SQLite state resets, and setup tips before opening an issue.
+  - name: Security Vulnerability Report
+    url: https://github.com/smithdak/workbench/security/advisories/new
+    about: Report security vulnerabilities privately through GitHub Security Advisories (never via public issues).
+  - name: Standalone Reference Examples
+    url: https://github.com/smithdak/workbench-examples
+    about: Browse copy-and-go reference applications (default-blueprint, incident-response, and release-train).
